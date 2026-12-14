@@ -1,0 +1,44 @@
+services:
+  accounts:
+    image: "adilgadirov/accounts:s4"
+    container_name: account-ms
+    ports:
+      - "8080:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    networks:
+      - eazybank
+
+  loans:
+    image: "adilgadirov/loans:s4"
+    container_name: loan-ms
+    ports:
+      - "8090:8090"
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+
+    networks:
+      - eazybank
+
+
+  cards:
+    image: "adilgadirov/cards:s4"
+    container_name: card-ms
+    ports:
+      - "9000:9000"
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+
+    networks:
+      - eazybank
+
+
+networks:
+  eazybank:
+    driver: "bridge"
